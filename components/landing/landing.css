@@ -376,58 +376,31 @@ html[data-scrolled='true'] .lx-nav,
 .lx-constat__grille p { color: var(--gris); margin: 0; font-size: 1rem; }
 .lx-constat__grille > div { border-top: 1px solid var(--pierre); padding-top: 1.5rem; }
 
-/* ─── Défilement horizontal « À quoi ressemblera votre site » ──
-   Ordinateur : la section est haute, son contenu reste collé à l'écran et la piste
-   glisse de droite à gauche au fil du défilement vertical (piloté par landing-effets).
-   Mobile et mouvement réduit : la piste se balaie au doigt, avec aimantation. */
-.lx-defile { background: var(--robe); color: var(--blanc); position: relative; }
-.lx-defile__colle { position: relative; padding: 5rem 0 3rem; overflow: hidden; }
-.lx-defile__piste {
-  display: flex; gap: 1.5rem; padding: 0 1.5rem;
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+/* ─── « À quoi ressemblera votre site » : trois étapes empilées ──
+   Texte à gauche, visuel à droite ; sur mobile, le visuel passe sous le texte. */
+.lx-etapes { background: var(--robe); color: var(--blanc); padding: 7rem 0 6rem; }
+.lx-etapes .lx-h2 { color: var(--blanc); }
+.lx-etapes .lx-lead { color: rgba(255, 255, 255, 0.72); }
+.lx-etapes__liste { list-style: none; margin: 4rem 0 0; padding: 0; }
+.lx-etape { display: grid; gap: 2.5rem; padding: 3.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.lx-etape:last-child { padding-bottom: 0; }
+@media (min-width: 1024px) {
+  .lx-etape { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 5rem; align-items: center; padding: 4.5rem 0; }
 }
-.lx-defile__piste::-webkit-scrollbar { display: none; }
-.lx-defile__panneau {
-  flex: none; width: 86vw; scroll-snap-align: center;
-  display: flex; flex-direction: column; gap: 2rem;
-}
-.lx-defile__panneau--intro { justify-content: center; }
-.lx-defile .lx-h2 { color: var(--blanc); }
-.lx-defile .lx-lead { color: rgba(255, 255, 255, 0.72); }
-.lx-defile__indice { margin: 2rem 0 0; color: var(--laiton-clair); font-size: 0.9375rem; }
-.lx-defile__indice span { display: inline-block; animation: lx-indice 1.6s ease-in-out infinite; }
-@keyframes lx-indice { 50% { transform: translateX(6px); } }
-.lx-defile__num { display: block; font-family: var(--font-instrument-serif), Georgia, serif; font-size: 2.75rem; line-height: 1; color: var(--laiton-clair); margin-bottom: 1rem; }
-.lx-defile__texte h3 {
-  font-family: var(--font-instrument-serif), Georgia, serif; font-weight: 400;
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.1; margin: 0 0 1rem;
-}
-.lx-defile__texte p { color: rgba(255, 255, 255, 0.72); margin: 0 0 1.25rem; max-width: 30rem; }
-.lx-defile__texte ul { list-style: none; padding: 0; margin: 0; font-size: 0.9375rem; max-width: 30rem; }
-.lx-defile__texte li { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-.lx-defile__texte li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-.lx-defile__visuel { position: relative; aspect-ratio: 4 / 3; }
-.lx-defile__visuel > .lx-cadre { height: 100%; }
-.lx-defile__progression { display: flex; align-items: center; gap: 1rem; padding: 2rem 1.5rem 0; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
-.lx-defile__compteur b { color: var(--blanc); font-weight: 600; }
-.lx-defile__jauge { flex: 1; max-width: 16rem; height: 1px; background: rgba(255, 255, 255, 0.2); position: relative; }
-.lx-defile__jauge i { position: absolute; inset: 0; background: var(--laiton-clair); transform-origin: left; transform: scaleX(var(--avance, 0)); }
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .lx-defile { height: 600vh; } /* ajusté en JS à la longueur réelle de la piste */
-  .lx-defile__colle { position: sticky; top: 0; height: 100vh; padding: 0; display: flex; flex-direction: column; justify-content: center; }
-  .lx-defile__piste { overflow: visible; scroll-snap-type: none; gap: 6vw; padding: 0 8vw; will-change: transform; }
-  .lx-defile__panneau { width: min(80vw, 76rem); flex-direction: row; align-items: center; gap: 4.5rem; }
-  .lx-defile__panneau--intro { width: min(52vw, 40rem); flex-direction: column; align-items: flex-start; }
-  .lx-defile__texte { flex: 0 0 34%; }
-  .lx-defile__visuel { flex: 1; aspect-ratio: auto; height: min(62vh, 36rem); }
-  .lx-defile__progression { position: absolute; left: 8vw; right: 8vw; bottom: 6vh; padding: 0; }
-  /* panneaux voisins atténués, panneau courant net */
-  .lx-defile__panneau { opacity: 0.35; transition: opacity 0.5s ease; }
-  .lx-defile__panneau.is-actif, .lx-defile__panneau--intro { opacity: 1; }
+.lx-etape__num { display: block; font-family: var(--font-instrument-serif), Georgia, serif; font-size: 3rem; line-height: 1; color: var(--laiton-clair); margin-bottom: 1rem; }
+.lx-etape__texte h3 { font-family: var(--font-instrument-serif), Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.1; margin: 0 0 1rem; }
+.lx-etape__texte p { color: rgba(255, 255, 255, 0.72); margin: 0 0 1.25rem; max-width: 32rem; }
+.lx-etape__texte ul { list-style: none; padding: 0; margin: 0; font-size: 0.9375rem; max-width: 32rem; }
+.lx-etape__texte li { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.lx-etape__texte li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.lx-etape__visuel { position: relative; aspect-ratio: 16 / 10; }
+.lx-etape__visuel > .lx-cadre, .lx-etape__visuel > .lx-module, .lx-etape__visuel > .lx-pistes { height: 100%; }
+@media (max-width: 1023px) {
+  .lx-etape__visuel--1 { aspect-ratio: auto; }
+  .lx-etape__visuel--3 { aspect-ratio: 4 / 5; }
 }
 
-/* Panneau 01 : trois pistes graphiques, la première retenue */
+/* Étape 1 : trois pistes graphiques, la première retenue */
 .lx-pistes { height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: center; }
 .lx-piste { position: relative; background: var(--blanc); color: var(--encre); border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); transition: transform 0.6s var(--ease-out); }
 .lx-piste:not(.is-choisie) { opacity: 0.55; transform: scale(0.94); }
@@ -443,19 +416,7 @@ html[data-scrolled='true'] .lx-nav,
 .lx-piste__nuancier i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.1); }
 .lx-piste__choix { position: absolute; top: 0.75rem; right: 0.75rem; background: var(--laiton); color: var(--robe); font-size: 0.6875rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 2px; }
 
-/* Panneau 02 : l'arborescence du site */
-.lx-arbo { height: 100%; background: var(--blanc); color: var(--encre); border-radius: 10px; padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.55); overflow: hidden; }
-.lx-arbo__site { margin: 0 0 1rem; font-family: var(--font-instrument-serif), Georgia, serif; font-size: 1.25rem; color: var(--robe); }
-.lx-arbo ul { list-style: none; margin: 0; padding: 0; }
-.lx-arbo > ul > li { padding: 0.55rem 0; border-top: 1px solid var(--pierre); font-size: 0.9375rem; }
-.lx-arbo li ul { margin: 0.4rem 0 0 2rem; }
-.lx-arbo li ul li { padding: 0.2rem 0; font-size: 0.8125rem; color: var(--gris); }
-.lx-arbo__case { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; margin-right: 0.6rem; border-radius: 3px; background: var(--robe); color: var(--blanc); font-size: 0.6875rem; vertical-align: -0.1em; }
-.lx-arbo .is-option { color: var(--gris); }
-.lx-arbo .is-option .lx-arbo__case { background: transparent; color: var(--laiton); border: 1px dashed var(--laiton); }
-.lx-arbo em { margin-left: 0.5rem; font-size: 0.75rem; color: var(--laiton-fonce); }
-
-/* Panneau 06 : le module d'administration ; les animations démarrent quand le panneau est courant */
+/* Étape 3 : le module d'administration ; les animations démarrent quand l'étape apparaît à l'écran */
 .lx-module { height: 100%; display: flex; flex-direction: column; background: var(--blanc); color: var(--encre); border-radius: 10px; overflow: hidden; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.55); font-size: 0.75rem; }
 .lx-module__barre { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.875rem; background: #ECE8E1; border-bottom: 1px solid #DDD7CC; color: var(--gris); font-size: 0.6875rem; }
 .lx-module__corps { flex: 1; display: grid; grid-template-columns: 8.5rem 1fr; min-height: 0; }
@@ -475,14 +436,14 @@ html[data-scrolled='true'] .lx-nav,
 /* séquence : le texte s'écrit, les champs SEO et GEO se remplissent, l'article passe en « Publié », la confirmation apparaît */
 .lx-module__frappe { display: inline-block; white-space: nowrap; clip-path: inset(0 100% 0 0); }
 .lx-module__champ--remplit { color: transparent; transition: color 0.4s ease; }
-.is-actif .lx-module__frappe { animation: lx-module-frappe 2.4s steps(40, end) 0.4s forwards; }
-.is-actif .lx-module__champ--remplit { color: var(--encre); transition-delay: 3s; }
-.is-actif .lx-module__champ--d2 { transition-delay: 3.6s; }
-.is-actif .lx-module__article b { background: var(--laiton); color: var(--robe); transition-delay: 4.3s; }
-.is-actif .lx-module__toast { animation: lx-module-toast 0.4s ease 4.9s forwards; }
+.lx-etape.is-visible .lx-module__frappe { animation: lx-module-frappe 2.4s steps(40, end) 0.4s forwards; }
+.lx-etape.is-visible .lx-module__champ--remplit { color: var(--encre); transition-delay: 3s; }
+.lx-etape.is-visible .lx-module__champ--d2 { transition-delay: 3.6s; }
+.lx-etape.is-visible .lx-module__article b { background: var(--laiton); color: var(--robe); transition-delay: 4.3s; }
+.lx-etape.is-visible .lx-module__toast { animation: lx-module-toast 0.4s ease 4.9s forwards; }
 @keyframes lx-module-frappe { to { clip-path: inset(0 0 0 0); } }
 @keyframes lx-module-toast { to { opacity: 1; transform: none; } }
-/* sur mobile, pas de panneau « courant » : le module est montré dans son état final */
+/* sur mobile et en mouvement réduit : le module est montré dans son état final */
 @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
   .lx-module__frappe { clip-path: none; }
   .lx-module__champ--remplit { color: var(--encre); }
@@ -535,25 +496,6 @@ html[data-scrolled='true'] .lx-nav,
   line-height: 1.05; margin: 0.5rem 0 1rem;
 }
 .lx-demo__bouton { display: inline-block; background: var(--laiton); color: var(--robe); font-weight: 600; padding: 0.5rem 0.875rem; border-radius: 2px; font-size: 0.6875rem; }
-.lx-demo--domaines { background: var(--blanc); }
-.lx-demo__colonnes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
-.lx-demo__colonnes > div:first-child { position: relative; }
-.lx-demo__colonnes img { object-fit: cover; }
-.lx-demo__liste { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.875rem; }
-.lx-demo__liste h4 { font-family: var(--font-instrument-serif), Georgia, serif; font-weight: 400; font-size: 1.25rem; margin: 0 0 0.25rem; color: var(--robe); }
-.lx-demo__liste div { border-top: 1px solid var(--pierre); padding-top: 0.625rem; }
-.lx-demo__liste strong { display: block; font-size: 0.75rem; color: var(--robe); }
-.lx-demo__liste span { color: var(--gris); font-size: 0.6875rem; }
-.lx-demo--contact { background: var(--pierre-clair); }
-.lx-demo__contact { flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.25rem; padding: 0.5rem 1.5rem 1.5rem; min-height: 0; }
-.lx-demo__photo { position: relative; border-radius: 4px; overflow: hidden; }
-.lx-demo__photo img { object-fit: cover; }
-.lx-demo__form { display: flex; flex-direction: column; gap: 0.5rem; justify-content: center; }
-.lx-demo__form h4 { font-family: var(--font-instrument-serif), Georgia, serif; font-weight: 400; font-size: 1.125rem; margin: 0 0 0.25rem; color: var(--robe); }
-.lx-demo__champ { height: 1.75rem; background: var(--blanc); border: 1px solid var(--pierre); border-radius: 2px; }
-.lx-demo__creneaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.375rem; }
-.lx-demo__creneaux span { text-align: center; font-size: 0.625rem; padding: 0.3rem 0; border: 1px solid var(--pierre); background: var(--blanc); border-radius: 2px; }
-.lx-demo__creneaux span.is-choisi { background: var(--robe); color: var(--blanc); border-color: var(--robe); }
 
 /* ─── Vidéo d'ambiance + citation ───────────────────────────── */
 .lx-video { position: relative; height: clamp(32rem, 88vh, 52rem); overflow: hidden; color: var(--blanc); display: flex; align-items: flex-end; background: var(--robe); }

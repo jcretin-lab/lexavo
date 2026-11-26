@@ -14,8 +14,6 @@ import { EMAIL_CONTACT, FORFAITS, MENTION_TVA } from '@/lib/offre'
 import photoHologramme from '@/public/photos/colonnes-hologramme.jpg'
 import gravureJustice from '@/public/photos/justitia.webp'
 import photoFacade from '@/public/photos/facade-haussmann.jpg'
-import photoBibliotheque from '@/public/photos/bibliotheque.jpg'
-import photoAvocat from '@/public/photos/avocat-bureau.jpg'
 import photoRue from '@/public/photos/rue-paris.jpg'
 
 /* ── Contenus ────────────────────────────────────────── */
@@ -38,37 +36,22 @@ const CONSTATS = [
   },
 ]
 
-// Défilement horizontal « À quoi ressemblera votre site » : de la collaboration au module.
-const DEFILE = [
+// « À quoi ressemblera votre site » : trois étapes, les unes sous les autres.
+const ETAPES = [
   {
-    titre: 'Ensemble, on choisit le design.',
-    texte: "Lors d'un premier échange, nous définissons l'allure de votre site : couleurs, typographies, photographies. Nous vous proposons plusieurs pistes graphiques, vous choisissez, nous affinons.",
+    titre: 'Ensemble, on choisit le design et vos pages.',
+    texte: "Lors d'un premier échange, nous définissons l'allure de votre site (couleurs, typographies, photographies) et les pages dont vous avez besoin. Nous vous proposons plusieurs pistes graphiques, vous choisissez, nous affinons.",
     points: ['Plusieurs pistes graphiques au choix', 'Vos couleurs, vos photos, votre ton'],
   },
   {
-    titre: 'Vous choisissez vos pages.',
-    texte: "Accueil, cabinet, domaines d'intervention, honoraires, blog, contact : nous construisons ensemble l'arborescence de votre site, page par page, selon votre activité.",
-    points: ['Une arborescence pensée pour vos clients', 'Des pages ajoutées à tout moment'],
-  },
-  {
-    titre: 'Une page d’accueil qui inspire confiance.',
-    texte: 'En quelques secondes, le visiteur sait qui vous êtes, où vous exercez et comment vous joindre. Une grande photo, un titre clair, un seul bouton.',
-    points: ['Lisible sur téléphone avant tout', 'Photographie et typographie choisies pour le cabinet'],
-  },
-  {
-    titre: 'Une page pour chaque domaine.',
-    texte: "Divorce, licenciement, bail commercial : vos clients cherchent une réponse à leur problème. Chaque domaine d'intervention a sa page, construite pour être comprise et trouvée.",
-    points: ['Pages structurées pour Google et les IA', 'Référencement local : ville et barreau'],
-  },
-  {
-    titre: 'Un contact sans friction.',
-    texte: 'Formulaire court, numéro cliquable, prise de rendez-vous en ligne si vous le souhaitez. Les demandes arrivent directement dans votre boîte mail.',
-    points: ['Prise de rendez-vous en ligne', 'Formulaire conforme au RGPD'],
+    titre: 'Un site clair, trouvé et compris.',
+    texte: "En quelques secondes, le visiteur sait qui vous êtes, où vous exercez et comment vous joindre. Vos domaines d'intervention sont présentés clairement, dans des pages structurées pour Google et les IA.",
+    points: ['Lisible sur téléphone avant tout', 'Référencement SEO et GEO', 'Formulaire de contact inclus'],
   },
   {
     titre: 'Et c’est vous qui le faites vivre.',
-    texte: 'Une fois en ligne, votre site vous appartient. Depuis votre module, vous modifiez une page, publiez un article ou réglez le référencement, sans attendre personne.',
-    points: ['Modifiable en quelques clics', 'Blog prêt à publier', 'SEO et GEO réglables page par page'],
+    texte: 'Une fois en ligne, votre site vous appartient. Depuis votre module, vous modifiez vos textes sans attendre personne. Avec le forfait Cabinet, vous publiez aussi vos articles et réglez le référencement de chaque page.',
+    points: ['Textes modifiables en quelques clics', 'Avec le forfait Cabinet : blog, SEO et GEO page par page'],
   },
 ]
 
@@ -76,16 +59,6 @@ const PISTES = [
   { nom: 'Classique', couleurs: ['#14213D', '#A8824A', '#F2EFEA'], police: 'serif' },
   { nom: 'Contemporain', couleurs: ['#1B2130', '#5C6270', '#FFFFFF'], police: 'sans' },
   { nom: 'Épuré', couleurs: ['#2E3D33', '#B9A27A', '#FAF8F3'], police: 'serif' },
-]
-
-const ARBORESCENCE: { page: string; inclus: boolean; sous?: string[] }[] = [
-  { page: 'Accueil', inclus: true },
-  { page: 'Le cabinet', inclus: true },
-  { page: 'Domaines d’intervention', inclus: true, sous: ['Copropriété', 'Baux d’habitation', 'Vente immobilière'] },
-  { page: 'Honoraires', inclus: true },
-  { page: 'Blog', inclus: true },
-  { page: 'Contact et rendez-vous', inclus: true },
-  { page: 'Espace documents', inclus: false },
 ]
 
 const FAQ_LANDING = [
@@ -137,48 +110,15 @@ function EnteteDemo() {
   )
 }
 
-function PageDemo({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <div className="lx-demo lx-demo--accueil">
-        <Image src={photoFacade} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" placeholder="blur" />
-        <EnteteDemo />
-        <div className="lx-demo__hero">
-          <small>Avocate au barreau de Paris</small>
-          <p>Droit immobilier et copropriété.</p>
-          <span className="lx-demo__bouton">Prendre rendez-vous</span>
-        </div>
-      </div>
-    )
-  }
-  if (index === 1) {
-    return (
-      <div className="lx-demo lx-demo--domaines">
-        <EnteteDemo />
-        <div className="lx-demo__colonnes">
-          <div><Image src={photoBibliotheque} alt="" fill sizes="(min-width: 1024px) 20vw, 45vw" placeholder="blur" /></div>
-          <div className="lx-demo__liste">
-            <h4>Domaines d’intervention</h4>
-            <div><strong>Copropriété</strong><span>Assemblées générales, charges, travaux</span></div>
-            <div><strong>Baux d’habitation</strong><span>Loyers, congés, dépôt de garantie</span></div>
-            <div><strong>Vente immobilière</strong><span>Vices cachés, compromis, garanties</span></div>
-          </div>
-        </div>
-      </div>
-    )
-  }
+function PageAccueilDemo() {
   return (
-    <div className="lx-demo lx-demo--contact">
+    <div className="lx-demo lx-demo--accueil">
+      <Image src={photoFacade} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" placeholder="blur" />
       <EnteteDemo />
-      <div className="lx-demo__contact">
-        <div className="lx-demo__photo"><Image src={photoAvocat} alt="" fill sizes="(min-width: 1024px) 22vw, 50vw" placeholder="blur" /></div>
-        <div className="lx-demo__form">
-          <h4>Prendre rendez-vous</h4>
-          <div className="lx-demo__champ" />
-          <div className="lx-demo__champ" />
-          <div className="lx-demo__creneaux"><span>Lun. 10 h</span><span className="is-choisi">Mar. 14 h</span><span>Jeu. 9 h</span></div>
-          <span className="lx-demo__bouton" style={{ textAlign: 'center' }}>Confirmer</span>
-        </div>
+      <div className="lx-demo__hero">
+        <small>Avocate au barreau de Paris</small>
+        <p>Droit immobilier et copropriété.</p>
+        <span className="lx-demo__bouton">Prendre rendez-vous</span>
       </div>
     </div>
   )
@@ -201,26 +141,6 @@ function VisuelPistes() {
           {i === 0 && <span className="lx-piste__choix">Retenue</span>}
         </div>
       ))}
-    </div>
-  )
-}
-
-function VisuelArborescence() {
-  return (
-    <div className="lx-arbo" aria-hidden>
-      <p className="lx-arbo__site">delmas-avocat.fr</p>
-      <ul>
-        {ARBORESCENCE.map((n) => (
-          <li key={n.page} className={n.inclus ? '' : 'is-option'}>
-            <span className="lx-arbo__case">{n.inclus ? '✓' : '+'}</span>
-            {n.page}
-            {!n.inclus && <em>option</em>}
-            {n.sous && (
-              <ul>{n.sous.map((x) => <li key={x}><span className="lx-arbo__case">✓</span>{x}</li>)}</ul>
-            )}
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }
@@ -373,36 +293,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ Défilement horizontal : de la collaboration au module ══ */}
-      <section id="methode" className="lx-defile">
-        <div className="lx-defile__colle">
-          <div className="lx-defile__piste">
-            <div className="lx-defile__panneau lx-defile__panneau--intro">
-              <h2 className="lx-h2">À quoi ressemblera votre site.</h2>
-              <p className="lx-lead">Du premier échange à la mise en ligne, puis au quotidien.</p>
-              <p className="lx-defile__indice">Faites défiler <span aria-hidden>→</span></p>
-            </div>
-            {DEFILE.map(({ titre, texte, points }, i) => (
-              <article key={titre} className="lx-defile__panneau" data-panneau={i + 1}>
-                <div className="lx-defile__texte">
-                  <span className="lx-defile__num">{String(i + 1).padStart(2, '0')}</span>
+      {/* ══ À quoi ressemblera votre site : trois étapes ══ */}
+      <section id="methode" className="lx-etapes">
+        <div className="lx-wrap">
+          <h2 className="lx-h2 lx-reveal">À quoi ressemblera votre site.</h2>
+          <p className="lx-lead lx-reveal">Du premier échange à la mise en ligne, puis au quotidien.</p>
+          <ol className="lx-etapes__liste">
+            {ETAPES.map(({ titre, texte, points }, i) => (
+              <li key={titre} className="lx-etape lx-reveal">
+                <div className="lx-etape__texte">
+                  <span className="lx-etape__num" aria-hidden>{i + 1}</span>
                   <h3>{titre}</h3>
                   <p>{texte}</p>
                   <ul>{points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
                 </div>
-                <div className="lx-defile__visuel">
+                <div className={`lx-etape__visuel lx-etape__visuel--${i + 1}`}>
                   {i === 0 && <VisuelPistes />}
-                  {i === 1 && <VisuelArborescence />}
-                  {i >= 2 && i <= 4 && <CadreNavigateur><PageDemo index={i - 2} /></CadreNavigateur>}
-                  {i === 5 && <VisuelModule />}
+                  {i === 1 && <CadreNavigateur><PageAccueilDemo /></CadreNavigateur>}
+                  {i === 2 && <VisuelModule />}
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
-          <div className="lx-defile__progression" aria-hidden>
-            <span className="lx-defile__compteur"><b>01</b> / {String(DEFILE.length + 1).padStart(2, '0')}</span>
-            <span className="lx-defile__jauge"><i /></span>
-          </div>
+          </ol>
         </div>
       </section>
 
