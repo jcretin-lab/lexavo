@@ -33,7 +33,7 @@ export const FORFAITS: Forfait[] = [
   {
     id: 'cabinet',
     nom: 'Cabinet',
-    prix: '1 990 €',
+    prix: '1 390 €',
     aPartirDe: true,
     accroche: 'Le site complet, avec blog et référencement.',
     inclus: [
