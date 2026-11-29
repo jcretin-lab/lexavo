@@ -14,6 +14,7 @@ import { EMAIL_CONTACT, FORFAITS, MENTION_TVA } from '@/lib/offre'
 import photoHologramme from '@/public/photos/colonnes-hologramme.jpg'
 import gravureJustice from '@/public/photos/justitia.webp'
 import photoRue from '@/public/photos/rue-paris.jpg'
+import photoJulien from '@/public/photos/julien.jpg'
 
 /* ── Contenus ────────────────────────────────────────── */
 const CONSTATS = [
@@ -267,7 +268,11 @@ export default function HomePage() {
 
       {/* ══ La méthode : quatre étapes reliées, à la première personne ══ */}
       <section id="methode" className="lx-methode">
-        <div className="lx-wrap">
+        {/* Portrait de Julien en filigrane, fondu dans le bleu nuit */}
+        <div className="lx-methode__portrait" aria-hidden="true">
+          <Image src={photoJulien} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" placeholder="blur" />
+        </div>
+        <div className="lx-wrap lx-methode__contenu">
           <h2 className="lx-h2 lx-reveal">La méthode.</h2>
           <p className="lx-lead lx-reveal">
             Je suis Julien. C&apos;est moi que vous aurez en face de vous, à chaque étape.
