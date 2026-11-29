@@ -55,6 +55,37 @@ const ETAPES = [
   },
 ]
 
+// « Moins de 5 minutes » : comparaison agence / module sur deux cas concrets.
+// Les 5 minutes portent sur la mise en ligne, pas sur la rédaction (voir la note sous la section).
+const CAS_MODULE = [
+  {
+    cas: 'Une modification',
+    exemple: 'Un collaborateur rejoint le cabinet.',
+    agence: [
+      'Vous écrivez un e-mail : nom, photo, parcours, domaines.',
+      'Vous attendez que la page soit faite.',
+      'Une date est fausse, un titre mal formulé : vous renvoyez une correction.',
+      'Vous attendez encore, vous relisez, vous recevez la facture.',
+    ],
+    dureeAgence: 'Plusieurs jours, plusieurs échanges',
+    module: ['Vous ajoutez la fiche du collaborateur.', 'Vous vérifiez l’aperçu.', 'Vous publiez.'],
+    dureeModule: 'Moins de 5 minutes',
+  },
+  {
+    cas: 'Un article de blog',
+    exemple: 'Un arrêt important vient de tomber dans votre matière.',
+    agence: [
+      'Vous envoyez votre commentaire en pièce jointe.',
+      'L’agence le met en page et choisit un titre.',
+      'Un terme juridique a été modifié : vous corrigez, vous relisez.',
+      'L’article paraît quand l’actualité est déjà passée.',
+    ],
+    dureeAgence: 'Après l’actualité',
+    module: ['Vous collez votre texte et ajoutez un titre.', 'Vous réglez le référencement, pré-rempli.', 'Vous publiez.'],
+    dureeModule: 'En ligne le jour même',
+  },
+]
+
 const PISTES = [
   { nom: 'Classique', couleurs: ['#14213D', '#A8824A', '#F2EFEA'], police: 'serif' },
   { nom: 'Contemporain', couleurs: ['#1B2130', '#5C6270', '#FFFFFF'], police: 'sans' },
@@ -315,6 +346,44 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ══ Moins de 5 minutes : agence ou webmaster face au module ══ */}
+      <section id="module" className="lx-cinq">
+        <div className="lx-wrap">
+          <h2 className="lx-h2 lx-reveal">Une modification&nbsp;? Moins de 5&nbsp;minutes.</h2>
+          <p className="lx-lead lx-reveal">
+            Ce qui prend du temps, ce n&apos;est pas d&apos;écrire trois lignes&nbsp;: c&apos;est de les faire écrire par quelqu&apos;un d&apos;autre.
+            Vous relisez déjà tout ce qui paraît en votre nom. Avec votre module, vous le publiez directement.
+          </p>
+
+          <div className="lx-cinq__cas">
+            {CAS_MODULE.map((c) => (
+              <article key={c.cas} className="lx-cinq__carte lx-reveal">
+                <header className="lx-cinq__entete">
+                  <h3>{c.cas}</h3>
+                  <p>{c.exemple}</p>
+                </header>
+                <div className="lx-cinq__duo">
+                  <div className="lx-cinq__col lx-cinq__col--agence">
+                    <span className="lx-cinq__qui">Avec une agence ou un webmaster</span>
+                    <ol>{c.agence.map((e) => <li key={e}>{e}</li>)}</ol>
+                    <p className="lx-cinq__duree">{c.dureeAgence}</p>
+                  </div>
+                  <div className="lx-cinq__col lx-cinq__col--module">
+                    <span className="lx-cinq__qui">Avec votre module Lexavo</span>
+                    <ol>{c.module.map((e) => <li key={e}>{e}</li>)}</ol>
+                    <p className="lx-cinq__duree">{c.dureeModule}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="lx-mention lx-reveal">
+            Les 5 minutes portent sur la mise en ligne&nbsp;: le temps de rédaction reste le vôtre. Le blog et le référencement page par page sont inclus dans le forfait Cabinet.
+          </p>
         </div>
       </section>
 
