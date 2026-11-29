@@ -11,7 +11,8 @@ import { Sceau } from '@/components/landing/sceau'
 import { VideoCitation } from '@/components/landing/video-citation'
 import { EMAIL_CONTACT, FORFAITS, MENTION_TVA } from '@/lib/offre'
 
-import photoHologramme from '@/public/photos/colonnes-hologramme.jpg'
+import photoHologramme from '@/public/photos/colonnes-scan-hologramme.jpg'
+import photoColonnes from '@/public/photos/colonnes-scan-photo.jpg'
 import gravureJustice from '@/public/photos/justitia.webp'
 import photoRue from '@/public/photos/rue-paris.jpg'
 import photoJulien from '@/public/photos/julien.jpg'
@@ -254,9 +255,13 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          {/* Le palais en hologramme (image générée avec Higgsfield à partir de la photo des colonnes) ; une ligne de balayage dorée le parcourt */}
+          {/* Le palais en hologramme (généré avec Higgsfield à partir de la photo des colonnes). La ligne dorée balaie l'image :
+              au-dessus, l'hologramme ; en dessous, la photo d'origine. Les deux fichiers sont alignés et recadrés à l'identique. */}
           <div className="lx-constat__photo lx-scan lx-reveal-image">
-            <Image src={photoHologramme} alt="Palais de justice à colonnes représenté en hologramme de lumière dorée" fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" />
+            <Image src={photoHologramme} alt="Palais de justice à colonnes, alternant entre une photographie et sa version en hologramme de lumière dorée" fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" />
+            <div className="lx-scan__photo" aria-hidden="true">
+              <Image src={photoColonnes} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" />
+            </div>
             <div className="lx-scan__ligne" aria-hidden="true" />
             <span className="lx-scan__coin lx-scan__coin--hg" aria-hidden="true" />
             <span className="lx-scan__coin lx-scan__coin--hd" aria-hidden="true" />

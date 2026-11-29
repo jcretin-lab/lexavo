@@ -356,6 +356,13 @@ html[data-scrolled='true'] .lx-nav,
   animation: lx-scan-ligne 9s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite alternate;
 }
 @keyframes lx-scan-ligne { 0% { top: 0%; } 100% { top: 100%; } }
+/* Photo d'origine sous la ligne : même durée et même courbe que la ligne, pour rester synchronisées */
+.lx-scan__photo {
+  position: absolute; inset: 0; z-index: 1;
+  clip-path: inset(0 0 0 0);
+  animation: lx-scan-photo 9s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite alternate;
+}
+@keyframes lx-scan-photo { 0% { clip-path: inset(0% 0 0 0); } 100% { clip-path: inset(100% 0 0 0); } }
 .lx-scan__coin { position: absolute; z-index: 3; width: 18px; height: 18px; border: 0 solid var(--laiton-clair); }
 .lx-scan__coin--hg { top: 12px; left: 12px; border-top-width: 1.5px; border-left-width: 1.5px; }
 .lx-scan__coin--hd { top: 12px; right: 12px; border-top-width: 1.5px; border-right-width: 1.5px; }
@@ -783,6 +790,7 @@ html[data-scrolled='true'] .lx-nav,
   .lx-acte::before { transform: none; }
   .lx-justice { opacity: 0.13; }
   .lx-scan__ligne { top: 50%; }
+  .lx-scan__photo { animation: none; clip-path: inset(50% 0 0 0); }
   .lx-sceau { opacity: 1; transform: rotate(var(--tourne)); }
   .lx-devis__photo img { transform: none; }
   .lx-hero__media img { transform: scale(1.04); }
