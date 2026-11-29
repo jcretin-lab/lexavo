@@ -376,126 +376,65 @@ html[data-scrolled='true'] .lx-nav,
 .lx-constat__grille p { color: var(--gris); margin: 0; font-size: 1rem; }
 .lx-constat__grille > div { border-top: 1px solid var(--pierre); padding-top: 1.5rem; }
 
-/* ─── « À quoi ressemblera votre site » : trois étapes empilées ──
-   Texte à gauche, visuel à droite ; sur mobile, le visuel passe sous le texte. */
-.lx-etapes { background: var(--robe); color: var(--blanc); padding: 7rem 0 6rem; }
-.lx-etapes .lx-h2 { color: var(--blanc); }
-.lx-etapes .lx-lead { color: rgba(255, 255, 255, 0.72); }
-.lx-etapes__liste { list-style: none; margin: 4rem 0 0; padding: 0; }
-.lx-etape { display: grid; gap: 2.5rem; padding: 3.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-.lx-etape:last-child { padding-bottom: 0; }
+/* ─── La méthode : frise de quatre étapes reliées par un filet doré ──
+   Ordinateur : quatre colonnes, filet horizontal. Mobile : une colonne, filet vertical. */
+.lx-methode { background: var(--robe); color: var(--blanc); padding: 7rem 0 6rem; }
+.lx-methode .lx-h2 { color: var(--blanc); }
+.lx-methode .lx-lead { color: rgba(255, 255, 255, 0.72); }
+.lx-methode__frise {
+  position: relative;
+  list-style: none;
+  margin: 4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2.75rem;
+}
+.lx-methode__frise::before {
+  content: '';
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  left: 1.75rem;
+  border-left: 1px dashed rgba(205, 170, 112, 0.5);
+}
+.lx-methode__etape { position: relative; padding-left: 5rem; }
+.lx-methode__repere { position: absolute; left: 0; top: 0; }
+.lx-methode__icone {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--laiton-clair);
+  background: var(--robe);
+  color: var(--laiton-clair);
+}
+.lx-methode__icone svg { width: 1.625rem; height: 1.625rem; }
+.lx-methode__num {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.lx-methode__etape h3 {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  margin: 0.75rem 0 0.625rem;
+}
+.lx-methode__etape p { margin: 0; color: rgba(255, 255, 255, 0.75); font-size: 1rem; }
 @media (min-width: 1024px) {
-  .lx-etape { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 5rem; align-items: center; padding: 4.5rem 0; }
+  .lx-methode__frise { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+  .lx-methode__frise::before { top: 1.75rem; bottom: auto; left: 1.75rem; right: 1.75rem; border-left: 0; border-top: 1px dashed rgba(205, 170, 112, 0.5); }
+  .lx-methode__etape { padding-left: 0; }
+  .lx-methode__repere { position: static; display: flex; align-items: center; gap: 1rem; }
+  .lx-methode__num { margin-top: 0; padding: 0 0.5rem; background: var(--robe); }
+  .lx-methode__etape h3 { margin-top: 1.5rem; }
 }
-.lx-etape__num { display: block; font-family: var(--font-instrument-serif), Georgia, serif; font-size: 3rem; line-height: 1; color: var(--laiton-clair); margin-bottom: 1rem; }
-.lx-etape__texte h3 { font-family: var(--font-instrument-serif), Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.1; margin: 0 0 1rem; }
-.lx-etape__texte p { color: rgba(255, 255, 255, 0.72); margin: 0 0 1.25rem; max-width: 32rem; }
-.lx-etape__texte ul { list-style: none; padding: 0; margin: 0; font-size: 0.9375rem; max-width: 32rem; }
-.lx-etape__texte li { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-.lx-etape__texte li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-.lx-etape__visuel { position: relative; aspect-ratio: 16 / 10; }
-.lx-etape__visuel > .lx-cadre, .lx-etape__visuel > .lx-module, .lx-etape__visuel > .lx-pistes { height: 100%; }
-@media (max-width: 1023px) {
-  .lx-etape__visuel--1 { aspect-ratio: auto; }
-  .lx-etape__visuel--3 { aspect-ratio: 4 / 5; }
-}
-
-/* Étape 1 : trois pistes graphiques, la première retenue */
-.lx-pistes { height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: center; }
-.lx-piste { position: relative; background: var(--blanc); color: var(--encre); border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5); transition: transform 0.6s var(--ease-out); }
-.lx-piste:not(.is-choisie) { opacity: 0.55; transform: scale(0.94); }
-.lx-piste.is-choisie { outline: 2px solid var(--laiton-clair); outline-offset: 4px; }
-.lx-piste__apercu { aspect-ratio: 3 / 4; padding: 1.25rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; }
-.lx-piste__aa { font-size: clamp(2.5rem, 4vw, 3.75rem); line-height: 1; margin-bottom: auto; }
-.lx-piste__aa--serif { font-family: var(--font-instrument-serif), Georgia, serif; }
-.lx-piste__aa--sans { font-family: var(--font-inter), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.03em; }
-.lx-piste__barre { height: 6px; width: 80%; border-radius: 3px; }
-.lx-piste__barre--courte { width: 45%; }
-.lx-piste__pied { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; font-size: 0.8125rem; border-top: 1px solid var(--pierre); }
-.lx-piste__nuancier { display: flex; gap: 3px; }
-.lx-piste__nuancier i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.1); }
-.lx-piste__choix { position: absolute; top: 0.75rem; right: 0.75rem; background: var(--laiton); color: var(--robe); font-size: 0.6875rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 2px; }
-
-/* Étape 3 : le module d'administration ; les animations démarrent quand l'étape apparaît à l'écran */
-.lx-module { height: 100%; display: flex; flex-direction: column; background: var(--blanc); color: var(--encre); border-radius: 10px; overflow: hidden; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.55); font-size: 0.75rem; }
-.lx-module__barre { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.875rem; background: #ECE8E1; border-bottom: 1px solid #DDD7CC; color: var(--gris); font-size: 0.6875rem; }
-.lx-module__corps { flex: 1; display: grid; grid-template-columns: 8.5rem 1fr; min-height: 0; }
-.lx-module__menu { background: var(--robe); display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 0.625rem; }
-.lx-module__menu span { padding: 0.45rem 0.625rem; border-radius: 4px; color: rgba(255, 255, 255, 0.65); }
-.lx-module__menu .is-actif { background: rgba(205, 170, 112, 0.18); color: var(--laiton-clair); }
-.lx-module__contenu { position: relative; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; overflow: hidden; }
-.lx-module__fil { margin: 0 0 0.35rem; color: var(--gris); font-size: 0.6875rem; }
-.lx-module__label { font-weight: 600; font-size: 0.6875rem; color: var(--robe); margin-top: 0.35rem; }
-.lx-module__champ { border: 1px solid var(--pierre); border-radius: 4px; padding: 0.4rem 0.6rem; background: var(--pierre-clair); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lx-module__champ--haut { white-space: normal; min-height: 3.2em; }
-.lx-module__seo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.lx-module__seo > div { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-.lx-module__article { margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.55rem 0.7rem; border: 1px solid var(--pierre); border-radius: 4px; }
-.lx-module__article b { font-size: 0.625rem; padding: 0.15rem 0.45rem; border-radius: 2px; background: var(--pierre); color: var(--gris); transition: background 0.4s ease, color 0.4s ease; }
-.lx-module__toast { position: absolute; right: 1rem; bottom: 1rem; background: var(--robe); color: var(--blanc); font-size: 0.6875rem; padding: 0.4rem 0.75rem; border-radius: 4px; opacity: 0; transform: translateY(8px); }
-/* séquence : le texte s'écrit, les champs SEO et GEO se remplissent, l'article passe en « Publié », la confirmation apparaît */
-.lx-module__frappe { display: inline-block; white-space: nowrap; clip-path: inset(0 100% 0 0); }
-.lx-module__champ--remplit { color: transparent; transition: color 0.4s ease; }
-.lx-etape.is-visible .lx-module__frappe { animation: lx-module-frappe 2.4s steps(40, end) 0.4s forwards; }
-.lx-etape.is-visible .lx-module__champ--remplit { color: var(--encre); transition-delay: 3s; }
-.lx-etape.is-visible .lx-module__champ--d2 { transition-delay: 3.6s; }
-.lx-etape.is-visible .lx-module__article b { background: var(--laiton); color: var(--robe); transition-delay: 4.3s; }
-.lx-etape.is-visible .lx-module__toast { animation: lx-module-toast 0.4s ease 4.9s forwards; }
-@keyframes lx-module-frappe { to { clip-path: inset(0 0 0 0); } }
-@keyframes lx-module-toast { to { opacity: 1; transform: none; } }
-/* sur mobile et en mouvement réduit : le module est montré dans son état final */
-@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
-  .lx-module__frappe { clip-path: none; }
-  .lx-module__champ--remplit { color: var(--encre); }
-  .lx-module__article b { background: var(--laiton); color: var(--robe); }
-  .lx-module__toast { opacity: 1; transform: none; }
-  .lx-pistes { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .lx-module__corps { grid-template-columns: 6rem 1fr; }
-  .lx-module__seo { grid-template-columns: 1fr; }
-}
-
-/* Cadre de navigateur */
-.lx-cadre {
-  position: relative; height: 100%;
-  background: var(--blanc);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 50px 100px -40px rgba(20, 33, 61, 0.45), 0 0 0 1px rgba(20, 33, 61, 0.08);
-  display: flex; flex-direction: column;
-}
-.lx-cadre__barre {
-  flex: none; display: flex; align-items: center; gap: 0.75rem;
-  padding: 0.625rem 0.875rem; background: #ECE8E1; border-bottom: 1px solid #DDD7CC;
-}
-.lx-cadre__points { display: flex; gap: 6px; }
-.lx-cadre__points i { width: 10px; height: 10px; border-radius: 50%; background: #CFC8BB; display: block; }
-.lx-cadre__url {
-  flex: 1; max-width: 18rem; margin: 0 auto; text-align: center;
-  font-size: 0.75rem; color: var(--gris); background: var(--blanc); border-radius: 5px; padding: 0.25rem 0.75rem;
-}
-.lx-cadre__pages { position: relative; flex: 1; overflow: hidden; }
-/* Contenu des pages de démonstration */
-.lx-demo { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: 0.75rem; color: var(--encre); }
-.lx-demo__entete {
-  display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1.25rem;
-  font-size: 0.6875rem; position: relative; z-index: 1;
-}
-.lx-demo__entete b { font-family: var(--font-instrument-serif), Georgia, serif; font-weight: 400; font-size: 1.0625rem; }
-.lx-demo__menu { display: flex; gap: 1rem; opacity: 0.8; }
-@media (max-width: 520px) { .lx-demo__menu { display: none; } }
-.lx-demo--accueil { color: var(--blanc); }
-.lx-demo--accueil img { object-fit: cover; }
-.lx-demo--accueil::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(100deg, rgba(20, 33, 61, 0.88) 0%, rgba(20, 33, 61, 0.35) 70%);
-}
-.lx-demo__hero { position: relative; z-index: 1; margin-top: auto; padding: 1.5rem 1.5rem 2rem; max-width: 70%; }
-.lx-demo__hero small { color: var(--laiton-clair); font-size: 0.6875rem; }
-.lx-demo__hero p {
-  font-family: var(--font-instrument-serif), Georgia, serif; font-size: clamp(1.25rem, 2.6vw, 2.125rem);
-  line-height: 1.05; margin: 0.5rem 0 1rem;
-}
-.lx-demo__bouton { display: inline-block; background: var(--laiton); color: var(--robe); font-weight: 600; padding: 0.5rem 0.875rem; border-radius: 2px; font-size: 0.6875rem; }
 
 /* ─── Vidéo d'ambiance + citation ───────────────────────────── */
 .lx-video { position: relative; height: clamp(32rem, 88vh, 52rem); overflow: hidden; color: var(--blanc); display: flex; align-items: flex-end; background: var(--robe); }

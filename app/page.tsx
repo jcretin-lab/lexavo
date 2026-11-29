@@ -13,14 +13,13 @@ import { EMAIL_CONTACT, FORFAITS, MENTION_TVA } from '@/lib/offre'
 
 import photoHologramme from '@/public/photos/colonnes-hologramme.jpg'
 import gravureJustice from '@/public/photos/justitia.webp'
-import photoFacade from '@/public/photos/facade-haussmann.jpg'
 import photoRue from '@/public/photos/rue-paris.jpg'
 
 /* ── Contenus ────────────────────────────────────────── */
 const CONSTATS = [
   {
     titre: 'Un module conçu pour vous',
-    texte: "Nous avons développé notre propre outil d'administration. Vous modifiez vos pages, vos horaires ou vos honoraires en quelques clics, et vous réglez le référencement SEO et GEO de chaque page. Sans abonnement, sans webmaster.",
+    texte: "J'ai développé mon propre outil d'administration. Vous modifiez vos pages, vos horaires ou vos honoraires en quelques clics, et vous réglez le référencement SEO et GEO de chaque page. Sans abonnement, sans webmaster.",
   },
   {
     titre: 'Votre cabinet, trouvé et compris',
@@ -32,26 +31,61 @@ const CONSTATS = [
   },
   {
     titre: 'Des options selon vos besoins',
-    texte: 'Site traduit en plusieurs langues, paiement de consultation en ligne, prise de rendez-vous, espace documents : nous ajoutons ce dont votre cabinet a besoin.',
+    texte: 'Site traduit en plusieurs langues, paiement de consultation en ligne, prise de rendez-vous, espace documents : j’ajoute ce dont votre cabinet a besoin.',
   },
 ]
 
-// « À quoi ressemblera votre site » : trois étapes, les unes sous les autres.
-const ETAPES = [
+// « La méthode » : quatre étapes à la première personne (Julien), chacune avec son pictogramme.
+const ICONES_METHODE = {
+  interlocuteur: (
+    <>
+      <circle cx="9" cy="8" r="3.25" />
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+      <path d="M15 3.5h6v4.5h-2.5L16.5 10V8H15z" />
+    </>
+  ),
+  image: (
+    <>
+      <rect x="3" y="3" width="7" height="7" />
+      <rect x="14" y="3" width="7" height="7" />
+      <path d="M5 20.5l8-8 3 3-8 8H5z" />
+    </>
+  ),
+  module: (
+    <>
+      <rect x="4" y="4.5" width="16" height="11" rx="1" />
+      <path d="M2 19h20" />
+      <path d="M12 7.5V10l1.75 1.25" />
+    </>
+  ),
+  paiement: (
+    <>
+      <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z" />
+      <text x="12" y="14.5" textAnchor="middle" fontSize="7" fontWeight="600" fill="currentColor" stroke="none">1×</text>
+    </>
+  ),
+}
+
+const METHODE = [
   {
-    titre: 'Ensemble, on choisit le design et vos pages.',
-    texte: "Lors d'un premier échange, nous définissons l'allure de votre site (couleurs, typographies, photographies) et les pages dont vous avez besoin. Nous vous proposons plusieurs pistes graphiques, vous choisissez, nous affinons.",
-    points: ['Plusieurs pistes graphiques au choix', 'Vos couleurs, vos photos, votre ton'],
+    icone: ICONES_METHODE.interlocuteur,
+    titre: 'Un seul interlocuteur',
+    texte: 'Du devis à la mise en ligne, c’est avec moi que vous échangez. Personne d’autre.',
   },
   {
-    titre: 'Un site clair, trouvé et compris.',
-    texte: "En quelques secondes, le visiteur sait qui vous êtes, où vous exercez et comment vous joindre. Vos domaines d'intervention sont présentés clairement, dans des pages structurées pour Google et les IA.",
-    points: ['Lisible sur téléphone avant tout', 'Référencement SEO et GEO', 'Formulaire de contact inclus'],
+    icone: ICONES_METHODE.image,
+    titre: 'Un site à votre image',
+    texte: 'Je dessine votre site avec vous : vos couleurs, vos pages, votre ton. Pas un modèle.',
   },
   {
-    titre: 'Et c’est vous qui le faites vivre.',
-    texte: 'Une fois en ligne, votre site vous appartient. Depuis votre module, vous modifiez vos textes sans attendre personne. Avec le forfait Cabinet, vous publiez aussi vos articles et réglez le référencement de chaque page.',
-    points: ['Textes modifiables en quelques clics', 'Avec le forfait Cabinet : blog, SEO et GEO page par page'],
+    icone: ICONES_METHODE.module,
+    titre: 'Plus rapide qu’une demande',
+    texte: 'Une modification, un article de blog : vous le publiez vous-même en moins de 5 minutes. Pas de demande, pas d’allers-retours.',
+  },
+  {
+    icone: ICONES_METHODE.paiement,
+    titre: 'Payé une fois',
+    texte: 'Un prix fixé au devis, réglé une fois. Sans abonnement.',
   },
 ]
 
@@ -86,12 +120,6 @@ const CAS_MODULE = [
   },
 ]
 
-const PISTES = [
-  { nom: 'Classique', couleurs: ['#14213D', '#A8824A', '#F2EFEA'], police: 'serif' },
-  { nom: 'Contemporain', couleurs: ['#1B2130', '#5C6270', '#FFFFFF'], police: 'sans' },
-  { nom: 'Épuré', couleurs: ['#2E3D33', '#B9A27A', '#FAF8F3'], police: 'serif' },
-]
-
 const FAQ_LANDING = [
   {
     q: 'Combien de temps faut-il pour avoir mon site ?',
@@ -111,99 +139,13 @@ const FAQ_LANDING = [
   },
   {
     q: 'J’ai déjà un site. Pouvez-vous le refaire ?',
-    r: "Oui. Nous conservons ce qui fonctionne (textes, adresse, référencement acquis) et mettons en place les redirections pour préserver votre position sur Google.",
+    r: "Oui. Je conserve ce qui fonctionne (textes, adresse, référencement acquis) et je mets en place les redirections pour préserver votre position sur Google.",
   },
   {
     q: 'Comment se passe le paiement ?',
     r: "40 % à la signature du devis, le solde à la mise en ligne. Ensuite, aucun abonnement.",
   },
 ]
-
-/* ── Pages de démonstration affichées dans la vitrine ── */
-function CadreNavigateur({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="lx-cadre">
-      <div className="lx-cadre__barre" aria-hidden>
-        <span className="lx-cadre__points"><i /><i /><i /></span>
-        <span className="lx-cadre__url">delmas-avocat.fr</span>
-      </div>
-      <div className="lx-cadre__pages">{children}</div>
-    </div>
-  )
-}
-
-function EnteteDemo() {
-  return (
-    <div className="lx-demo__entete">
-      <b>Cabinet Delmas</b>
-      <span className="lx-demo__menu"><span>Le cabinet</span><span>Domaines</span><span>Honoraires</span><span>Contact</span></span>
-    </div>
-  )
-}
-
-function PageAccueilDemo() {
-  return (
-    <div className="lx-demo lx-demo--accueil">
-      <Image src={photoFacade} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" placeholder="blur" />
-      <EnteteDemo />
-      <div className="lx-demo__hero">
-        <small>Avocate au barreau de Paris</small>
-        <p>Droit immobilier et copropriété.</p>
-        <span className="lx-demo__bouton">Prendre rendez-vous</span>
-      </div>
-    </div>
-  )
-}
-
-function VisuelPistes() {
-  return (
-    <div className="lx-pistes" aria-hidden>
-      {PISTES.map((p, i) => (
-        <div key={p.nom} className={`lx-piste${i === 0 ? ' is-choisie' : ''}`}>
-          <div className="lx-piste__apercu" style={{ background: p.couleurs[2] }}>
-            <span className={`lx-piste__aa lx-piste__aa--${p.police}`} style={{ color: p.couleurs[0] }}>Aa</span>
-            <span className="lx-piste__barre" style={{ background: p.couleurs[0] }} />
-            <span className="lx-piste__barre lx-piste__barre--courte" style={{ background: p.couleurs[1] }} />
-          </div>
-          <div className="lx-piste__pied">
-            <span>{p.nom}</span>
-            <span className="lx-piste__nuancier">{p.couleurs.map((c) => <i key={c} style={{ background: c }} />)}</span>
-          </div>
-          {i === 0 && <span className="lx-piste__choix">Retenue</span>}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function VisuelModule() {
-  return (
-    <div className="lx-module" aria-hidden>
-      <div className="lx-module__barre">
-        <span className="lx-cadre__points"><i /><i /><i /></span>
-        <span>Module Lexavo · Cabinet Delmas</span>
-      </div>
-      <div className="lx-module__corps">
-        <nav className="lx-module__menu">
-          <span className="is-actif">Pages</span><span>Blog</span><span>Référencement</span><span>Médias</span>
-        </nav>
-        <div className="lx-module__contenu">
-          <p className="lx-module__fil">Pages / Accueil</p>
-          <span className="lx-module__label">Titre de la page</span>
-          <div className="lx-module__champ">Droit immobilier et copropriété.</div>
-          <span className="lx-module__label">Texte d’introduction</span>
-          <div className="lx-module__champ"><span className="lx-module__frappe">Maître Delmas vous accompagne à Paris.</span></div>
-          <div className="lx-module__seo">
-            <div><span className="lx-module__label">Titre SEO</span><div className="lx-module__champ lx-module__champ--remplit">Avocat droit immobilier Paris | Cabinet Delmas</div></div>
-            <div><span className="lx-module__label">Résumé GEO pour les assistants IA</span><div className="lx-module__champ lx-module__champ--remplit lx-module__champ--d2">Avocate en droit immobilier à Paris : copropriété, baux, vente.</div></div>
-          </div>
-          <div className="lx-module__article"><span>Article · « Ce que change la réforme de la copropriété »</span><b>Publié</b></div>
-          <span className="lx-module__toast">Modifications enregistrées</span>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 /* ── Données structurées (schema.org) pour Google et les IA ── */
 const prixEnNombre = (prix: string) => Number(prix.replace(/[^\d]/g, ''))
@@ -281,8 +223,7 @@ export default function HomePage() {
             ]}
           />
           <p className="lx-hero__texte">
-            Nous créons le site de votre cabinet. Ensuite,<br />{' '}
-            c&apos;est vous qui le faites vivre&nbsp;: textes, blog, référencement SEO et GEO, en&nbsp;quelques&nbsp;clics.
+            Livré clé en main. Ensuite, vous n&apos;attendez plus personne.
           </p>
         </div>
 
@@ -301,7 +242,7 @@ export default function HomePage() {
         <div className="lx-wrap lx-constat__mise">
           <div className="lx-constat__texte">
             <p className="lx-constat__phrase lx-reveal">
-              L&apos;IA accélère notre travail. Nous gardons la main sur chaque détail. Vous payez <em>le juste prix</em>.
+              L&apos;IA accélère mon travail. Vous payez <em>le juste prix</em>.
             </p>
             <div className="lx-constat__grille">
               {CONSTATS.map(({ titre, texte }) => (
@@ -324,25 +265,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ À quoi ressemblera votre site : trois étapes ══ */}
-      <section id="methode" className="lx-etapes">
+      {/* ══ La méthode : quatre étapes reliées, à la première personne ══ */}
+      <section id="methode" className="lx-methode">
         <div className="lx-wrap">
-          <h2 className="lx-h2 lx-reveal">À quoi ressemblera votre site.</h2>
-          <p className="lx-lead lx-reveal">Du premier échange à la mise en ligne, puis au quotidien.</p>
-          <ol className="lx-etapes__liste">
-            {ETAPES.map(({ titre, texte, points }, i) => (
-              <li key={titre} className="lx-etape lx-reveal">
-                <div className="lx-etape__texte">
-                  <span className="lx-etape__num" aria-hidden>{i + 1}</span>
-                  <h3>{titre}</h3>
-                  <p>{texte}</p>
-                  <ul>{points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+          <h2 className="lx-h2 lx-reveal">La méthode.</h2>
+          <p className="lx-lead lx-reveal">
+            Je suis Julien. C&apos;est moi que vous aurez en face de vous, à chaque étape.
+          </p>
+          <ol className="lx-methode__frise">
+            {METHODE.map(({ icone, titre, texte }, i) => (
+              <li key={titre} className="lx-methode__etape lx-reveal">
+                <div className="lx-methode__repere">
+                  <span className="lx-methode__icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
+                      {icone}
+                    </svg>
+                  </span>
+                  <span className="lx-methode__num" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <div className={`lx-etape__visuel lx-etape__visuel--${i + 1}`}>
-                  {i === 0 && <VisuelPistes />}
-                  {i === 1 && <CadreNavigateur><PageAccueilDemo /></CadreNavigateur>}
-                  {i === 2 && <VisuelModule />}
-                </div>
+                <h3>{titre}</h3>
+                <p>{texte}</p>
               </li>
             ))}
           </ol>
@@ -426,7 +368,7 @@ export default function HomePage() {
           <div>
             <h2 className="lx-h2 lx-reveal">Vos questions avant de vous lancer.</h2>
             <p className="lx-lead lx-reveal">
-              Une autre question ? Écrivez-nous depuis la <Link href="/contact" className="lx-lien" style={{ color: 'var(--robe)' }}>page contact</Link>, nous répondons sous 48 heures ouvrées.
+              Une autre question ? Écrivez-moi depuis la <Link href="/contact" className="lx-lien" style={{ color: 'var(--robe)' }}>page contact</Link>, je réponds sous 48 heures ouvrées.
             </p>
           </div>
           <FaqAccordion items={FAQ_LANDING} />
@@ -441,7 +383,7 @@ export default function HomePage() {
         </div>
         <div className="lx-wrap lx-final__contenu">
           <h2 className="lx-display lx-reveal">Parlons de votre site.</h2>
-          <p className="lx-reveal">Décrivez votre cabinet en quelques lignes : nous revenons vers vous sous 48 heures ouvrées avec une proposition.</p>
+          <p className="lx-reveal">Décrivez votre cabinet en quelques lignes : je reviens vers vous sous 48 heures ouvrées avec une proposition.</p>
           <div className="lx-reveal">
             <Link href="/contact" className="lx-btn lx-btn--laiton">
               Demander un devis gratuit <span className="lx-btn__trait" aria-hidden />

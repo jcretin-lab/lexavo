@@ -81,10 +81,10 @@ export function Complements() {
             <div className="lx-compl__corps">
               <h3 id="partenaire-titre">Des vidéos et des photos à l&apos;image de votre cabinet.</h3>
               <p>
-                Grâce à notre partenariat avec BipBip Productions, nous réalisons aussi vos vidéos corporate et vos photos professionnelles :
+                Grâce à mon partenariat avec BipBip Productions, je réalise aussi vos vidéos corporate et vos photos professionnelles :
                 portraits, équipe, locaux du cabinet.
               </p>
-              <Link href="/contact" className="lx-btn lx-btn--clair">Nous en parler</Link>
+              <Link href="/contact" className="lx-btn lx-btn--clair">M’en parler</Link>
             </div>
           </article>
 
@@ -108,7 +108,7 @@ export function Complements() {
               })}
             </div>
             <div className="lx-compl__corps">
-              <h3 id="veille-titre">Recevez aussi notre veille juridique, gratuitement.</h3>
+              <h3 id="veille-titre">Recevez aussi ma veille juridique, gratuitement.</h3>
               <p>
                 Tous les quinze jours, les arrêts récents de la Cour de cassation selon votre domaine : un court résumé, l&apos;extrait officiel et le
                 lien vers la décision.
