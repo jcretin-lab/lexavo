@@ -80,7 +80,7 @@ const METHODE = [
   },
   {
     icone: ICONES_METHODE.module,
-    titre: 'Plus rapide qu’une demande',
+    titre: 'En ligne : module intégré',
     texte: 'Une modification, un article de blog : vous le publiez vous-même en moins de 5 minutes. Pas de demande, pas d’allers-retours.',
   },
   {
