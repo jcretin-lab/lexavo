@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: 'Site internet pour avocat, sans abonnement | Lexavo',
     template: '%s | Lexavo',
   },
-  description: "Création du site de votre cabinet d'avocat, sans abonnement : module pour modifier vos textes, SEO et GEO pour Google et les IA. Dès 890 €, devis sous 48 h.",
+  description: "Création du site de votre cabinet d'avocat, sans abonnement : module pour modifier vos textes, SEO et GEO pour Google et les IA. Dès 990 €, devis sous 48 h.",
   keywords: ['création site internet avocat', 'site avocat', 'site cabinet avocat', 'agence web avocat', 'refonte site avocat', 'référencement avocat', 'site avocat sans abonnement', 'GEO avocat'],
   authors: [{ name: 'Lexavo' }],
   creator: 'Lexavo',
@@ -39,12 +39,12 @@ export const metadata: Metadata = {
     url: 'https://www.lexavo.fr',
     siteName: 'Lexavo',
     title: 'Le site de votre cabinet, sans abonnement | Lexavo',
-    description: "Création du site de votre cabinet d'avocat, sans abonnement : module pour modifier vos textes, SEO et GEO pour Google et les IA. Dès 890 €, devis sous 48 h.",
+    description: "Création du site de votre cabinet d'avocat, sans abonnement : module pour modifier vos textes, SEO et GEO pour Google et les IA. Dès 990 €, devis sous 48 h.",
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Le site de votre cabinet, sans abonnement | Lexavo',
-    description: "Création du site de votre cabinet d'avocat, sans abonnement : module pour modifier vos textes, SEO et GEO pour Google et les IA. Dès 890 €, devis sous 48 h.",
+    description: "Création du site de votre cabinet d'avocat, sans abonnement : module pour modifier vos textes, SEO et GEO pour Google et les IA. Dès 990 €, devis sous 48 h.",
   },
   robots: {
     index: true,
