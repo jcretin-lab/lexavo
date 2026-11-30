@@ -175,7 +175,7 @@ const DONNEES_STRUCTUREES = {
           url: `https://www.lexavo.fr/contact?forfait=${f.id}`,
           priceSpecification: {
             '@type': 'PriceSpecification',
-            [f.aPartirDe ? 'minPrice' : 'price']: prixEnNombre(f.prix),
+            price: prixEnNombre(f.prix),
             priceCurrency: 'EUR',
           },
           itemOffered: { '@type': 'Service', name: `Site internet pour avocat, forfait ${f.nom}`, provider: { '@id': 'https://www.lexavo.fr/#lexavo' } },
@@ -354,12 +354,11 @@ export default function HomePage() {
                 {f.misEnAvant && <span className="lx-forfait__badge">Le plus demandé</span>}
                 <h3 className="lx-forfait__nom">{f.nom}</h3>
                 <p className="lx-forfait__accroche">{f.accroche}</p>
-                {f.aPartirDe && <span className="lx-forfait__apartir">À partir de</span>}
                 <p className="lx-forfait__prix">{f.prix}</p>
                 <ul>{f.inclus.map((ligne) => <li key={ligne}>{ligne}</li>)}</ul>
                 <p className="lx-forfait__delai">Délai : {f.delai}</p>
                 <Link href={`/contact?forfait=${f.id}`} className={`lx-btn ${f.misEnAvant ? 'lx-btn--laiton' : 'lx-btn--ligne'}`}>
-                  {f.aPartirDe ? `Demander un devis ${f.nom}` : 'Décrire mon projet'}
+                  {f.id !== 'sur-mesure' ? `Demander un devis ${f.nom}` : 'Décrire mon projet'}
                 </Link>
               </div>
             ))}

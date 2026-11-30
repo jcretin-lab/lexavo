@@ -29,7 +29,7 @@ export default function CGVPage() {
           <ul className="list-disc list-inside text-gray-700 space-y-1 pl-2">
             {FORFAITS.map((f) => (
               <li key={f.id}>
-                <strong>{f.nom}</strong> — {f.aPartirDe ? `à partir de ${f.prix}` : f.prix} : {f.accroche.toLowerCase()}
+                <strong>{f.nom}</strong> — {f.prix} : {f.accroche.toLowerCase()}
               </li>
             ))}
           </ul>

@@ -556,8 +556,6 @@ html[data-scrolled='true'] .lx-nav,
 .lx-forfait__accroche { color: var(--gris); font-size: 0.9375rem; margin: 0.5rem 0 1.75rem; }
 .lx-forfait--phare .lx-forfait__accroche { color: rgba(255, 255, 255, 0.7); }
 .lx-forfait__prix { font-family: var(--font-instrument-serif), Georgia, serif; font-size: 2.75rem; line-height: 1; letter-spacing: -0.02em; margin: 0 0 0.375rem; }
-.lx-forfait__apartir { font-size: 0.8125rem; color: var(--gris); }
-.lx-forfait--phare .lx-forfait__apartir { color: rgba(255, 255, 255, 0.6); }
 .lx-forfait ul { list-style: none; padding: 0; margin: 2rem 0; flex: 1; font-size: 0.9375rem; }
 .lx-forfait li { padding: 0.625rem 0; border-top: 1px solid var(--pierre); }
 .lx-forfait--phare li { border-color: rgba(255, 255, 255, 0.12); }
