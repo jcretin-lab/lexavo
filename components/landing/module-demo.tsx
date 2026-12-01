@@ -11,13 +11,13 @@ const ONGLETS = [
   {
     id: 'textes',
     titre: 'Vos textes',
-    texte: 'Vous cliquez sur un texte de votre site, vous le changez, vous sauvegardez.',
+    texte: 'Un horaire change, un collaborateur arrive : vous cliquez sur le texte, vous le modifiez, vous sauvegardez.',
     forfait: 'Tous les forfaits',
   },
   {
     id: 'blog',
     titre: 'Votre blog',
-    texte: 'Vous rédigez en brouillon, vous publiez ou vous choisissez une date.',
+    texte: 'Un arrêt vient de tomber : vous collez votre commentaire et vous le publiez le jour même, ou à la date choisie.',
     forfait: 'Cabinet',
   },
   {
@@ -184,7 +184,7 @@ export function ModuleDemo() {
         <div className="lx-essai__fenetre">
           <div className="lx-essai__barre" aria-hidden>
             <i /><i /><i />
-            <span>delmas-avocat.fr</span>
+            <span>delmas-avocat.fr/admin</span>
           </div>
           {/* Les trois vues restent montées : la saisie du visiteur est gardée d'un onglet à l'autre. */}
           {ONGLETS.map((o, i) => (
@@ -195,7 +195,7 @@ export function ModuleDemo() {
             </div>
           ))}
         </div>
-        <p className="lx-mention">Démonstration simplifiée, cabinet fictif. Rien de ce que vous écrivez ici n’est enregistré.</p>
+        <p className="lx-mention">Démonstration simplifiée, cabinet fictif : rien de ce que vous écrivez ici n’est enregistré. Les 5 minutes portent sur la mise en ligne, le temps de rédaction reste le vôtre.</p>
       </div>
     </div>
   )

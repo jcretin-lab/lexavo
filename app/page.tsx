@@ -92,37 +92,6 @@ const METHODE = [
   },
 ]
 
-// « Moins de 5 minutes » : comparaison agence / module sur deux cas concrets.
-// Les 5 minutes portent sur la mise en ligne, pas sur la rédaction (voir la note sous la section).
-const CAS_MODULE = [
-  {
-    cas: 'Une modification',
-    exemple: 'Un collaborateur rejoint le cabinet.',
-    agence: [
-      'Vous écrivez un e-mail : nom, photo, parcours, domaines.',
-      'Vous attendez que la page soit faite.',
-      'Une date est fausse, un titre mal formulé : vous renvoyez une correction.',
-      'Vous attendez encore, vous relisez, vous recevez la facture.',
-    ],
-    dureeAgence: 'Plusieurs jours, plusieurs échanges',
-    module: ['Vous ajoutez la fiche du collaborateur.', 'Vous voyez le résultat directement sur la page.', 'Vous sauvegardez : c’est en ligne.'],
-    dureeModule: 'Moins de 5 minutes',
-  },
-  {
-    cas: 'Un article de blog',
-    exemple: 'Un arrêt important vient de tomber dans votre matière.',
-    agence: [
-      'Vous envoyez votre commentaire en pièce jointe.',
-      'L’agence le met en page et choisit un titre.',
-      'Un terme juridique a été modifié : vous corrigez, vous relisez.',
-      'L’article paraît quand l’actualité est déjà passée.',
-    ],
-    dureeAgence: 'Après l’actualité',
-    module: ['Vous collez votre texte et ajoutez un titre.', 'Vous réglez son titre et sa description pour Google.', 'Vous publiez.'],
-    dureeModule: 'En ligne le jour même',
-  },
-]
-
 const FAQ_LANDING = [
   {
     q: 'Combien de temps faut-il pour avoir mon site ?',
@@ -305,49 +274,11 @@ export default function HomePage() {
       {/* ══ Le module : démonstration à essayer ══ */}
       <section id="module" className="lx-outil">
         <div className="lx-wrap">
-          <h2 className="lx-h2 lx-reveal">Essayez le module.</h2>
-          <p className="lx-lead lx-reveal">
-            C&apos;est l&apos;outil que je livre avec votre site. Vous travaillez directement sur vos pages, sans rien installer et sans connaissance technique. Un mode d&apos;emploi est intégré.
-          </p>
-          <ModuleDemo />
-        </div>
-      </section>
-
-      {/* ══ Moins de 5 minutes : agence ou webmaster face au module ══ */}
-      <section className="lx-cinq">
-        <div className="lx-wrap">
           <h2 className="lx-h2 lx-reveal">Une modification&nbsp;? Moins de 5&nbsp;minutes.</h2>
           <p className="lx-lead lx-reveal">
-            Ce qui prend du temps, ce n&apos;est pas d&apos;écrire trois lignes&nbsp;: c&apos;est de les faire écrire par quelqu&apos;un d&apos;autre.
-            Vous relisez déjà tout ce qui paraît en votre nom. Avec votre module, vous le publiez directement.
+            Avec une agence ou un webmaster, c&apos;est un e-mail, une attente, une relecture, une correction, une facture. Avec le module que je livre avec votre site, vous publiez directement, sans rien installer. Essayez.
           </p>
-
-          <div className="lx-cinq__cas">
-            {CAS_MODULE.map((c) => (
-              <article key={c.cas} className="lx-cinq__carte lx-reveal">
-                <header className="lx-cinq__entete">
-                  <h3>{c.cas}</h3>
-                  <p>{c.exemple}</p>
-                </header>
-                <div className="lx-cinq__duo">
-                  <div className="lx-cinq__col lx-cinq__col--agence">
-                    <span className="lx-cinq__qui">Avec une agence ou un webmaster</span>
-                    <ol>{c.agence.map((e) => <li key={e}>{e}</li>)}</ol>
-                    <p className="lx-cinq__duree">{c.dureeAgence}</p>
-                  </div>
-                  <div className="lx-cinq__col lx-cinq__col--module">
-                    <span className="lx-cinq__qui">Avec votre module Lexavo</span>
-                    <ol>{c.module.map((e) => <li key={e}>{e}</li>)}</ol>
-                    <p className="lx-cinq__duree">{c.dureeModule}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="lx-mention lx-reveal">
-            Les 5 minutes portent sur la mise en ligne&nbsp;: le temps de rédaction reste le vôtre. Le blog et le référencement page par page sont inclus dans le forfait Cabinet.
-          </p>
+          <ModuleDemo />
         </div>
       </section>
 

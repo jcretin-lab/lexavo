@@ -2,6 +2,8 @@
    Ordinateur : onglets à gauche, fenêtre à droite. Mobile : onglets au-dessus.
    Variables de couleur : landing.css (.lx). */
 .lx-outil { padding: 7rem 0 6rem; background: var(--pierre-clair); }
+.lx-outil .lx-h2 { max-width: 22ch; text-wrap: balance; }
+.lx-outil .lx-lead { max-width: 44rem; }
 .lx-essai { display: grid; gap: 2rem; margin-top: 3.5rem; }
 .lx-essai > * { min-width: 0; }
 @media (min-width: 1024px) { .lx-essai { grid-template-columns: 5fr 8fr; gap: 4rem; align-items: start; } }

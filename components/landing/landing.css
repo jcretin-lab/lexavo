@@ -498,50 +498,6 @@ html[data-scrolled='true'] .lx-nav,
 .lx-video__bouton:focus-visible { outline: 2px solid var(--laiton-clair); outline-offset: 3px; }
 .lx-video__bouton svg { width: 14px; height: 14px; fill: currentColor; }
 
-/* ─── Moins de 5 minutes : agence face au module ────────────── */
-.lx-cinq { padding: 7rem 0 6rem; background: var(--blanc); }
-.lx-cinq .lx-h2 { max-width: 22ch; }
-.lx-cinq__cas { display: grid; gap: 1.5rem; margin-top: 3.5rem; }
-.lx-cinq__carte { border: 1px solid var(--pierre); border-radius: 2px; background: var(--blanc); }
-.lx-cinq__entete { padding: 1.75rem 1.75rem 1.25rem; border-bottom: 1px solid var(--pierre); }
-.lx-cinq__entete h3 {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.1;
-  margin: 0 0 0.375rem;
-  color: var(--robe);
-}
-.lx-cinq__entete p { margin: 0; color: var(--gris); font-size: 0.9375rem; }
-.lx-cinq__duo { display: grid; }
-@media (min-width: 768px) { .lx-cinq__duo { grid-template-columns: 1fr 1fr; } }
-.lx-cinq__col { display: flex; flex-direction: column; padding: 1.75rem; }
-.lx-cinq__col--agence { color: var(--gris); }
-.lx-cinq__col--module { background: var(--robe); color: var(--blanc); }
-.lx-cinq__qui {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-.lx-cinq__col--module .lx-cinq__qui { color: var(--laiton-clair); }
-.lx-cinq__col ol { margin: 0 0 1.5rem; padding-left: 1.25rem; font-size: 0.9375rem; }
-.lx-cinq__col li + li { margin-top: 0.5rem; }
-.lx-cinq__col--agence li::marker { color: var(--gris); }
-.lx-cinq__col--module li::marker { color: var(--laiton-clair); }
-.lx-cinq__duree {
-  margin: auto 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid currentColor;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: 1.375rem;
-  line-height: 1.2;
-}
-.lx-cinq__col--agence .lx-cinq__duree { border-color: var(--pierre); }
-.lx-cinq__col--module .lx-cinq__duree { border-color: rgba(255, 255, 255, 0.2); color: var(--laiton-clair); }
-.lx-cinq .lx-mention { margin-top: 1.5rem; }
-
 /* ─── Forfaits ───────────────────────────────────────────────── */
 .lx-forfaits { padding: 8rem 0; background: var(--pierre-clair); }
 .lx-forfaits__grille { display: grid; gap: 1.25rem; margin-top: 3.5rem; align-items: stretch; }
