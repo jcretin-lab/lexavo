@@ -133,7 +133,7 @@ const FAQ_LANDING = [
   },
   {
     q: 'Le site m’appartient-il ?',
-    r: "Oui. Le nom de domaine est enregistré à votre nom et le site vous appartient une fois réglé. Vous n'avez aucun abonnement à payer pour le garder, excepté l'abonnement d'hébergement du site et le nom de domaine.",
+    r: "Oui. Le nom de domaine est enregistré à votre nom et le site vous appartient une fois réglé. Vous ne payez aucun abonnement à Lexavo. Seuls restent à votre charge l'hébergement et le nom de domaine, payés directement au fournisseur.",
   },
   {
     q: 'Pourrai-je modifier le site moi-même ?',
