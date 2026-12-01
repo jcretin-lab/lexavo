@@ -13,6 +13,7 @@ export function LandingNav({ solide = false }: { solide?: boolean }) {
 
         <div className="lx-nav__liens">
           <Link href="/#methode" className="lx-lien">Méthode</Link>
+          <Link href="/#module" className="lx-lien">Module</Link>
           <Link href="/#forfaits" className="lx-lien">Forfaits</Link>
           <Link href="/#questions" className="lx-lien">Questions</Link>
         </div>

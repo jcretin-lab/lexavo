@@ -8,6 +8,7 @@ import { FaqAccordion } from '@/components/landing/faq-accordion'
 import { Complements } from '@/components/landing/complements'
 import { TitreFrappe } from '@/components/landing/titre-frappe'
 import { Sceau } from '@/components/landing/sceau'
+import { ModuleDemo } from '@/components/landing/module-demo'
 import { VideoCitation } from '@/components/landing/video-citation'
 import { EMAIL_CONTACT, FORFAITS, MENTION_TVA } from '@/lib/offre'
 
@@ -77,12 +78,12 @@ const METHODE = [
   {
     icone: ICONES_METHODE.image,
     titre: 'Un site à votre image',
-    texte: 'Je dessine votre site avec vous : vos couleurs, vos pages, votre ton. Pas un modèle.',
+    texte: 'Je dessine votre site avec vous : vos couleurs, vos pages, votre ton. Pas un modèle.',
   },
   {
     icone: ICONES_METHODE.module,
-    titre: 'En ligne : module intégré',
-    texte: 'Une modification, un article de blog : vous le publiez vous-même en moins de 5 minutes. Pas de demande, pas d’allers-retours.',
+    titre: 'En ligne : module intégré',
+    texte: 'Une modification, un article de blog : vous le publiez vous-même en moins de 5 minutes. Pas de demande, pas d’allers-retours.',
   },
   {
     icone: ICONES_METHODE.paiement,
@@ -104,7 +105,7 @@ const CAS_MODULE = [
       'Vous attendez encore, vous relisez, vous recevez la facture.',
     ],
     dureeAgence: 'Plusieurs jours, plusieurs échanges',
-    module: ['Vous ajoutez la fiche du collaborateur.', 'Vous vérifiez l’aperçu.', 'Vous publiez.'],
+    module: ['Vous ajoutez la fiche du collaborateur.', 'Vous voyez le résultat directement sur la page.', 'Vous sauvegardez : c’est en ligne.'],
     dureeModule: 'Moins de 5 minutes',
   },
   {
@@ -117,7 +118,7 @@ const CAS_MODULE = [
       'L’article paraît quand l’actualité est déjà passée.',
     ],
     dureeAgence: 'Après l’actualité',
-    module: ['Vous collez votre texte et ajoutez un titre.', 'Vous réglez le référencement, pré-rempli.', 'Vous publiez.'],
+    module: ['Vous collez votre texte et ajoutez un titre.', 'Vous réglez son titre et sa description pour Google.', 'Vous publiez.'],
     dureeModule: 'En ligne le jour même',
   },
 ]
@@ -301,8 +302,19 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ══ Le module : démonstration à essayer ══ */}
+      <section id="module" className="lx-outil">
+        <div className="lx-wrap">
+          <h2 className="lx-h2 lx-reveal">Essayez le module.</h2>
+          <p className="lx-lead lx-reveal">
+            C&apos;est l&apos;outil que je livre avec votre site. Vous travaillez directement sur vos pages, sans rien installer et sans connaissance technique. Un mode d&apos;emploi est intégré.
+          </p>
+          <ModuleDemo />
+        </div>
+      </section>
+
       {/* ══ Moins de 5 minutes : agence ou webmaster face au module ══ */}
-      <section id="module" className="lx-cinq">
+      <section className="lx-cinq">
         <div className="lx-wrap">
           <h2 className="lx-h2 lx-reveal">Une modification&nbsp;? Moins de 5&nbsp;minutes.</h2>
           <p className="lx-lead lx-reveal">

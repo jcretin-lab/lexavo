@@ -443,7 +443,7 @@ html[data-scrolled='true'] .lx-nav,
 .lx-methode__num {
   display: block;
   margin-top: 0.5rem;
-  text-align: center;
+  position: relative; background: var(--robe); text-align: center;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
